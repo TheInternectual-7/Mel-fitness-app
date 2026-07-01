@@ -1,0 +1,39 @@
+{
+  "utente": {
+    "eta": 28,
+    "peso_iniziale": 80,
+    "obiettivo_peso": 60
+  },
+  "standard_carichi": {
+    "Panca Piana": 35,
+    "Squat": 50,
+    "Stacco da Terra": 65
+  },
+  "allenamento_settimana_A": [
+    { "nome": "Stacco da Terra", "serie": 4, "rep": 5, "nota": "Focus progressione - Target: 65kg" },
+    { "nome": "Panca Piana", "serie": 4, "rep": 6, "nota": "Focus spinta - Target: 35kg" },
+    { "nome": "Affondi con manubri", "serie": 3, "rep": 10 }
+  ],
+  "ricette_estive": [
+    {
+      "nome": "Prosciutto e melone",
+      "kcal": 400,
+      "ingredienti": ["1/2 melone", "100g prosciutto crudo"]
+    },
+    {
+      "nome": "Carpaccio rucola e grana",
+      "kcal": 448,
+      "ingredienti": ["100g carpaccio manzo", "50g rucola", "50g scaglie grana", "1 cucchiaio olio", "limone"]
+    },
+    {
+      "nome": "Insalatona greca veloce",
+      "kcal": 410,
+      "ingredienti": ["150g feta", "1 cetriolo", "100g pomodorini", "1 cucchiaio olio", "origano"]
+    },
+    {
+      "nome": "Caprese Express con fesa",
+      "kcal": 450,
+      "ingredienti": ["1 mozzarella leggera", "2 pomodori grandi", "100g fesa di tacchino", "1 cucchiaio olio", "basilico"]
+    }
+  ]
+}
