@@ -51,21 +51,28 @@ function App() {
     return salvati ? JSON.parse(salvati) : datiIniziali.standard_carichi;
   });
 
-  const [menuSettimanale, setMenuSettimanale] = useState([
-    { giorno: 'Lunedì', pranzo: tutteLeRicette[0], cena: tutteLeRicette[2], kcalTotali: 1290 },
-    { giorno: 'Martedì', pranzo: tutteLeRicette[1], cena: tutteLeRicette[3], kcalTotali: 1230 },
-    { giorno: 'Mercoledì', pranzo: tutteLeRicette[4], cena: tutteLeRicette[5], kcalTotali: 1290 },
-    { giorno: 'Giovedì', pranzo: tutteLeRicette[6], cena: tutteLeRicette[1], kcalTotali: 1265 },
-    { giorno: 'Venerdì', pranzo: tutteLeRicette[7], cena: tutteLeRicette[0], kcalTotali: 1305 },
-    { giorno: 'Sabato', pranzo: tutteLeRicette[2], cena: tutteLeRicette[6], kcalTotali: 1285 },
-    { giorno: 'Domenica', pranzo: tutteLeRicette[3], cena: { nome: "Cheat Meal! 🍕 (Pasto libero)", kcal: 900, ingredienti: ["Pizza a scelta o cena fuori"] }, kcalTotali: 1510 }
-  ]);
+  const [menuSettimanale, setMenuSettimanale] = useState(() => {
+    const menuSalvato = localStorage.getItem('mel_fitness_menu');
+    return menuSalvato ? JSON.parse(menuSalvato) : [
+      { giorno: 'Lunedì', pranzo: tutteLeRicette[0], cena: tutteLeRicette[2], kcalTotali: 1290 },
+      { giorno: 'Martedì', pranzo: tutteLeRicette[1], cena: tutteLeRicette[3], kcalTotali: 1230 },
+      { giorno: 'Mercoledì', pranzo: tutteLeRicette[4], cena: tutteLeRicette[5], kcalTotali: 1290 },
+      { giorno: 'Giovedì', pranzo: tutteLeRicette[6], cena: tutteLeRicette[1], kcalTotali: 1265 },
+      { giorno: 'Venerdì', pranzo: tutteLeRicette[7], cena: tutteLeRicette[0], kcalTotali: 1305 },
+      { giorno: 'Sabato', pranzo: tutteLeRicette[2], cena: tutteLeRicette[6], kcalTotali: 1285 },
+      { giorno: 'Domenica', pranzo: tutteLeRicette[3], cena: { nome: "Cheat Meal! 🍕 (Pasto libero)", kcal: 900, ingredienti: ["Pizza a scelta o cena fuori"] }, kcalTotali: 1510 }
+    ];
+  });
 
   const [nuovoCarico, setNuovoCarico] = useState({ esercizio: '', weight: '' });
 
   useEffect(() => {
     localStorage.setItem('mel_fitness_carichi', JSON.stringify(carichi));
   }, [carichi]);
+
+  useEffect(() => {
+    localStorage.setItem('mel_fitness_menu', JSON.stringify(menuSettimanale));
+  }, [menuSettimanale]);
 
   const mescolaMenuSmart = () => {
     const nuovoMenu = menuSettimanale.map((item) => {
@@ -90,7 +97,6 @@ function App() {
         const pastoAggiornato = { ...item[pasto] };
         pastoAggiornato.nome = statoEdizione.valore;
         
-        // Rigenera in modo furbo gli ingredienti dividendo la stringa inserita dall'utente
         const parti = statoEdizione.valore.split(/ e |, |\+ /i);
         pastoAggiornato.ingredienti = parti.map(p => p.trim()).filter(p => p.length > 0);
 
@@ -232,7 +238,7 @@ function App() {
           <div key={index} style={styles.exerciseBlock}>
             <div style={styles.exerciseTopRow}>
               <div style={styles.infoCol} onClick={() => toggleDescrizione(es.nome)}>
-                <div style={{color: '#f0f6fc',尊重: '600', fontSize: '0.95rem'}}>
+                <div style={{color: '#f0f6fc', fontWeight: '600', fontSize: '0.95rem'}}>
                   {es.nome} {esercizioAperto === es.nome ? '▲' : '▼'}
                 </div>
                 <div style={{fontSize: '0.75rem', color: '#8b949e', marginTop: '2px'}}>{es.nota}</div>
@@ -267,7 +273,6 @@ function App() {
                 <span style={styles.kcalBadge}>{item.kcalTotali} kcal</span>
               </div>
               
-              {/* Sezione Pranzo */}
               <div style={styles.mealLine}>
                 {statoEdizione.giorno === item.giorno && statoEdizione.pasto === 'pranzo' ? (
                   <div style={{display: 'flex', width: '100%', alignItems: 'center'}}>
@@ -282,7 +287,6 @@ function App() {
                 )}
               </div>
 
-              {/* Sezione Cena */}
               <div style={styles.mealLine}>
                 {statoEdizione.giorno === item.giorno && statoEdizione.pasto === 'cena' ? (
                   <div style={{display: 'flex', width: '100%', alignItems: 'center'}}>
